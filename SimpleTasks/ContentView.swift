@@ -101,6 +101,8 @@ struct ContentView: View {
         .onChange(of: tab) { offset = 0 }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { refresh() }
+            // Save before the app is put away, so nothing waits on autosave.
+            if phase != .active { context.saveNow("app inactive") }
         }
         .onReceive(
             NotificationCenter.default.publisher(for: .NSCalendarDayChanged)
@@ -246,12 +248,14 @@ struct TaskPage: View {
                         ForEach(Period.allCases.filter { $0 != period }) { target in
                             Button(L("Move to %@", target.title), systemImage: "arrow.right") {
                                 task.move(to: target)
+                                context.saveNow("move")
                             }
                         }
                         Divider()
                         Button(L("Delete"), systemImage: "trash", role: .destructive) {
                             AppLog.log("task deleted", period.rawValue)
                             context.delete(task)
+                            context.saveNow("delete")
                         }
                     }
             }
@@ -260,6 +264,7 @@ struct TaskPage: View {
                     AppLog.log("task deleted", period.rawValue)
                     context.delete(rows[index])
                 }
+                context.saveNow("delete")
             }
 
             HStack(spacing: 12) {
@@ -295,6 +300,7 @@ struct TaskPage: View {
         }
         context.insert(TaskItem(title: title, period: period, periodStart: start))
         AppLog.log("task added", period.rawValue)
+        context.saveNow("add")
         newTitle = ""
         isAdding = true
     }
@@ -336,6 +342,7 @@ struct TaskRow: View {
                             AppLog.log("empty task removed")
                             context.delete(task)
                         }
+                        context.saveNow("edit")
                     }
                     .onChange(of: task.title) { _, title in
                         // Return finishes editing instead of starting a new line.
@@ -356,6 +363,7 @@ struct TaskRow: View {
                 Button {
                     task.isUrgent.toggle()
                     AppLog.log("flag", task.isUrgent ? "on" : "off")
+                    context.saveNow("flag")
                 } label: {
                     Image(systemName: task.isUrgent ? "flag.fill" : "flag")
                         .font(.title3)
@@ -371,10 +379,26 @@ struct TaskRow: View {
         task.isDone.toggle()
         task.completedAt = task.isDone ? .now : nil
         AppLog.log(task.isDone ? "task done" : "task not done")
+        // Save right away. Waiting for autosave could lose the check
+        // if the app is closed soon after.
+        context.saveNow("done")
     }
 }
 
 #Preview {
     ContentView()
         .modelContainer(for: TaskItem.self, inMemory: true)
+}
+
+extension ModelContext {
+    /// Writes changes to the device now (iCloud then syncs them).
+    @MainActor
+    func saveNow(_ reason: String) {
+        guard hasChanges else { return }
+        do {
+            try save()
+        } catch {
+            AppLog.log("save failed", "\(reason): \(error.localizedDescription)")
+        }
+    }
 }
