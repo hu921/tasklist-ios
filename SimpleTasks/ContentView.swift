@@ -51,7 +51,7 @@ struct ContentView: View {
                 if let period = tab.period {
                     let pageStart = period.shift(period.start(of: now), by: offset)
                     pageHeader(period: period, pageStart: pageStart)
-                    TaskPage(period: period, start: pageStart)
+                    TaskPage(period: period, start: pageStart, now: now)
                         // A new page for each tab and date, so unsent text
                         // in "Add a task" does not follow you to another page.
                         .id("\(period.rawValue)-\(pageStart.timeIntervalSince1970)")
@@ -207,15 +207,19 @@ struct TabSelector: View {
 struct TaskPage: View {
     let period: Period
     let start: Date
+    let now: Date
 
     @Environment(\.modelContext) private var context
     @Query private var tasks: [TaskItem]
+    /// Unfinished tasks from earlier pages. They show on the current page.
+    @Query private var earlierOpen: [TaskItem]
     @State private var newTitle = ""
     @FocusState private var isAdding: Bool
 
-    init(period: Period, start: Date) {
+    init(period: Period, start: Date, now: Date) {
         self.period = period
         self.start = start
+        self.now = now
         let raw = period.rawValue
         // A little wider than the page, to include tasks saved in another time zone.
         // `sortedTasks` keeps only the ones that belong to this page.
@@ -227,11 +231,19 @@ struct TaskPage: View {
             },
             sort: [SortDescriptor(\TaskItem.createdAt)]
         )
+        // Only the current page needs these. Other pages ask for none.
+        let before = period.start(of: now) == start ? from : Date.distantPast
+        _earlierOpen = Query(
+            filter: #Predicate<TaskItem> {
+                $0.periodRaw == raw && $0.isDone == false && $0.periodStart < before
+            },
+            sort: [SortDescriptor(\TaskItem.createdAt)]
+        )
     }
 
     /// Urgent tasks first, then the rest, each in the order they were added or moved here.
     private var pageTasks: [TaskItem] {
-        tasks.filter { period.page(of: $0.periodStart) == start }
+        (earlierOpen + tasks).filter { $0.shownPage(now: now) == start }
     }
 
     private var sortedTasks: [TaskItem] {
@@ -376,8 +388,7 @@ struct TaskRow: View {
     }
 
     private func toggle() {
-        task.isDone.toggle()
-        task.completedAt = task.isDone ? .now : nil
+        task.setDone(!task.isDone)
         AppLog.log(task.isDone ? "task done" : "task not done")
         // Save right away. Waiting for autosave could lose the check
         // if the app is closed soon after.
