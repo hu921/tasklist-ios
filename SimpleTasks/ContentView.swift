@@ -37,6 +37,8 @@ struct ContentView: View {
     @State private var now = Date.now
     @State private var showsAbout = false
     @State private var didRefresh = false
+    /// A task a friend shared, waiting for "Add" or "Cancel".
+    @State private var incoming: SharedTask?
     #if os(macOS)
     @Environment(\.openWindow) private var openWindow
     #endif
@@ -115,6 +117,32 @@ struct ContentView: View {
             refresh()
         }
         .task { refresh() }
+        .onOpenURL { url in
+            if let shared = SharedTask(url: url) {
+                AppLog.log("shared task opened", shared.period.rawValue)
+                incoming = shared
+            }
+        }
+        .alert(
+            L("Add this task?"),
+            isPresented: Binding(get: { incoming != nil }, set: { if !$0 { incoming = nil } }),
+            presenting: incoming
+        ) { shared in
+            Button(L("Add to %@", shared.period.title)) { add(shared) }
+            Button(L("Cancel"), role: .cancel) { incoming = nil }
+        } message: { shared in
+            Text("“\(shared.title)”")
+        }
+    }
+
+    /// Adds a shared task to the current day, week, or month, and shows that list.
+    private func add(_ shared: SharedTask) {
+        let start = shared.period.start(of: .now)
+        context.insert(TaskItem(title: shared.title, period: shared.period, periodStart: start))
+        AppLog.log("shared task added", shared.period.rawValue)
+        incoming = nil
+        tab = AppTab(rawValue: shared.period.rawValue) ?? .daily
+        offset = 0
     }
 
     private func pageHeader(period: Period, pageStart: Date) -> some View {
@@ -248,6 +276,12 @@ struct TaskPage: View {
                                 task.move(to: target)
                             }
                         }
+                        if !task.isBlank {
+                            let shared = SharedTask(title: task.title, period: period)
+                            ShareLink(item: shared.message) {
+                                Label(L("Share…"), systemImage: "square.and.arrow.up")
+                            }
+                        }
                         Divider()
                         Button(L("Delete"), systemImage: "trash", role: .destructive) {
                             AppLog.log("task deleted", period.rawValue)
@@ -306,9 +340,8 @@ struct TaskRow: View {
     var showsFlag = false
     @Environment(\.modelContext) private var context
     /// The title shows as plain text, so a long-press (right-click on Mac)
-    /// opens the task's Move/Delete menu. Tapping it switches to editing.
-    @State private var isEditing = false
-    @FocusState private var isFocused: Bool
+    /// opens the task's Move/Delete menu. Tapping it opens the detail box.
+    @State private var showsDetail = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -321,36 +354,25 @@ struct TaskRow: View {
             .buttonStyle(.plain)
             .accessibilityLabel(task.isDone ? L("Mark not done") : L("Mark done"))
 
-            if isEditing {
-                TextField(L("Task"), text: $task.title, axis: .vertical)
-                    .focused($isFocused)
-                    .submitLabel(.done)
-                    .strikethrough(task.isDone)
-                    .foregroundStyle(task.isDone ? .secondary : .primary)
-                    .onAppear { isFocused = true }
-                    .onChange(of: isFocused) { _, focused in
-                        guard !focused else { return }
-                        isEditing = false
-                        // Erasing all the text removes the task.
-                        if task.isBlank {
-                            AppLog.log("empty task removed")
-                            context.delete(task)
-                        }
-                    }
-                    .onChange(of: task.title) { _, title in
-                        // Return finishes editing instead of starting a new line.
-                        guard title.contains("\n") else { return }
-                        task.title = title.replacingOccurrences(of: "\n", with: "")
-                        isFocused = false
-                    }
-            } else {
+            HStack(spacing: 6) {
                 Text(task.title.isEmpty ? " " : task.title)
                     .strikethrough(task.isDone)
                     .foregroundStyle(task.isDone ? .secondary : .primary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
-                    .onTapGesture { isEditing = true }
+                if task.hasNotes {
+                    Image(systemName: "note.text")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel(L("Has description"))
+                }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+            .onTapGesture {
+                AppLog.log("detail opened")
+                showsDetail = true
+            }
+            .accessibilityAddTraits(.isButton)
+            .accessibilityHint(L("Opens details"))
 
             if showsFlag {
                 Button {
@@ -364,6 +386,17 @@ struct TaskRow: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(task.isUrgent ? L("Remove urgent flag") : L("Mark urgent"))
             }
+        }
+        .sheet(isPresented: $showsDetail, onDismiss: detailClosed) {
+            TaskDetailView(task: task)
+        }
+    }
+
+    /// Closing the detail box with the name erased removes the task, like before.
+    private func detailClosed() {
+        if task.isBlank {
+            AppLog.log("empty task removed")
+            context.delete(task)
         }
     }
 

@@ -16,6 +16,8 @@ final class TaskItem {
     var createdAt: Date = Date.now
     /// Set when the task is moved to another list, so it goes to the bottom there.
     var movedAt: Date?
+    /// Longer description, written in the detail box. Empty when there is none.
+    var notes: String = ""
 
     init(title: String, period: Period, periodStart: Date) {
         self.title = title
@@ -28,6 +30,9 @@ final class TaskItem {
 
     /// True when the task has no text.
     var isBlank: Bool { title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
+    /// True when the task has a description.
+    var hasNotes: Bool { !notes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
     /// Position in its list: the order tasks were added or moved in.
     var listOrder: Date { movedAt ?? createdAt }
