@@ -96,3 +96,9 @@
 "Tap to add it in Simple Todo:" = "點這裡加到 Simple Todo：";
 "Add this task?" = "要加入這個待辦嗎？";
 "Add to %@" = "加到%@";
+
+/* Detail box (v1.1) */
+"Details" = "詳細內容";
+"Description" = "說明";
+"Has description" = "有說明";
+"Opens details" = "打開詳細內容";

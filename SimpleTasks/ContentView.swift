@@ -340,9 +340,8 @@ struct TaskRow: View {
     var showsFlag = false
     @Environment(\.modelContext) private var context
     /// The title shows as plain text, so a long-press (right-click on Mac)
-    /// opens the task's Move/Delete menu. Tapping it switches to editing.
-    @State private var isEditing = false
-    @FocusState private var isFocused: Bool
+    /// opens the task's Move/Delete menu. Tapping it opens the detail box.
+    @State private var showsDetail = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -355,36 +354,25 @@ struct TaskRow: View {
             .buttonStyle(.plain)
             .accessibilityLabel(task.isDone ? L("Mark not done") : L("Mark done"))
 
-            if isEditing {
-                TextField(L("Task"), text: $task.title, axis: .vertical)
-                    .focused($isFocused)
-                    .submitLabel(.done)
-                    .strikethrough(task.isDone)
-                    .foregroundStyle(task.isDone ? .secondary : .primary)
-                    .onAppear { isFocused = true }
-                    .onChange(of: isFocused) { _, focused in
-                        guard !focused else { return }
-                        isEditing = false
-                        // Erasing all the text removes the task.
-                        if task.isBlank {
-                            AppLog.log("empty task removed")
-                            context.delete(task)
-                        }
-                    }
-                    .onChange(of: task.title) { _, title in
-                        // Return finishes editing instead of starting a new line.
-                        guard title.contains("\n") else { return }
-                        task.title = title.replacingOccurrences(of: "\n", with: "")
-                        isFocused = false
-                    }
-            } else {
+            HStack(spacing: 6) {
                 Text(task.title.isEmpty ? " " : task.title)
                     .strikethrough(task.isDone)
                     .foregroundStyle(task.isDone ? .secondary : .primary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
-                    .onTapGesture { isEditing = true }
+                if task.hasNotes {
+                    Image(systemName: "note.text")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel(L("Has description"))
+                }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+            .onTapGesture {
+                AppLog.log("detail opened")
+                showsDetail = true
+            }
+            .accessibilityAddTraits(.isButton)
+            .accessibilityHint(L("Opens details"))
 
             if showsFlag {
                 Button {
@@ -398,6 +386,17 @@ struct TaskRow: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(task.isUrgent ? L("Remove urgent flag") : L("Mark urgent"))
             }
+        }
+        .sheet(isPresented: $showsDetail, onDismiss: detailClosed) {
+            TaskDetailView(task: task)
+        }
+    }
+
+    /// Closing the detail box with the name erased removes the task, like before.
+    private func detailClosed() {
+        if task.isBlank {
+            AppLog.log("empty task removed")
+            context.delete(task)
         }
     }
 

@@ -26,6 +26,7 @@
 		C5377EC406E0B552C09EB16A /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26312631123A23E82C3980E7 /* AppSettings.swift */; };
 		C5E0068240B20AA2FDA0BEE8 /* Roboto-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 912E5D95F305423BC87E9393 /* Roboto-Bold.ttf */; };
 		CA17ED6F75D593DAF542D4B0 /* SharedTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7C540B125937C9EB6CCDE7 /* SharedTask.swift */; };
+		D7A1C0DE5E7A11F0A0000001 /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A1C0DE5E7A11F0A0000002 /* TaskDetailView.swift */; };
 		CCD10D626797F600200243EC /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2BCD231113F7D21B658408E /* AppInfo.swift */; };
 		DF7DF6C8402E779D99740167 /* Lato-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3ACE842AD641942AB6803D10 /* Lato-Bold.ttf */; };
 		E96A6A985179986FFFF743BD /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = B1EA0A205937F70193582EFC /* Localizable.strings */; };
@@ -61,6 +62,7 @@
 		9062E6886FB779FDA130B9A5 /* AppLog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppLog.swift; sourceTree = "<group>"; };
 		912E5D95F305423BC87E9393 /* Roboto-Bold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = "Roboto-Bold.ttf"; sourceTree = "<group>"; };
 		9F7C540B125937C9EB6CCDE7 /* SharedTask.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SharedTask.swift; sourceTree = "<group>"; };
+		D7A1C0DE5E7A11F0A0000002 /* TaskDetailView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TaskDetailView.swift; sourceTree = "<group>"; };
 		AC02CD34F847F903B37EE0BA /* Roboto-LICENSE.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = "Roboto-LICENSE.txt"; sourceTree = "<group>"; };
 		B2BCD231113F7D21B658408E /* AppInfo.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppInfo.swift; sourceTree = "<group>"; };
 		BF346DF4EB93ACBA52C9D624 /* zh-Hant */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -126,6 +128,7 @@
 				26312631123A23E82C3980E7 /* AppSettings.swift */,
 				B1EA0A205937F70193582EFC /* Localizable.strings */,
 				9F7C540B125937C9EB6CCDE7 /* SharedTask.swift */,
+				D7A1C0DE5E7A11F0A0000002 /* TaskDetailView.swift */,
 				4F1A7ADB3A1B4380D3081860 /* InfoMac.plist */,
 			);
 			name = SimpleTasks;
@@ -255,6 +258,7 @@
 				830AB86E53F6E7FB5D3EF820 /* WishFormView.swift in Sources */,
 				C5377EC406E0B552C09EB16A /* AppSettings.swift in Sources */,
 				CA17ED6F75D593DAF542D4B0 /* SharedTask.swift in Sources */,
+				D7A1C0DE5E7A11F0A0000001 /* TaskDetailView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -282,7 +286,7 @@
 				CODE_SIGN_ENTITLEMENTS = SimpleTasks/SimpleTasks.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = SimpleTasks/SimpleTasksMac.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 22;
 				DEVELOPMENT_TEAM = JRUQYNVARF;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -307,7 +311,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hu921.simpletasks;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -391,7 +395,7 @@
 				CODE_SIGN_ENTITLEMENTS = SimpleTasks/SimpleTasks.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = SimpleTasks/SimpleTasksMac.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 22;
 				DEVELOPMENT_TEAM = JRUQYNVARF;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -416,7 +420,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hu921.simpletasks;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;

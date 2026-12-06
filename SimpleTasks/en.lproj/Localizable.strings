@@ -96,3 +96,9 @@
 "Tap to add it in Simple Todo:" = "Tap to add it in Simple Todo:";
 "Add this task?" = "Add this task?";
 "Add to %@" = "Add to %@";
+
+/* Detail box (v1.1) */
+"Details" = "Details";
+"Description" = "Description";
+"Has description" = "Has description";
+"Opens details" = "Opens details";
