@@ -1,0 +1,30 @@
+/* Widget gallery */
+"Daily" = "Daily";
+"Weekly" = "Weekly";
+"Monthly" = "Monthly";
+"Today's tasks. Check them off, or tap + to add one." = "Today's tasks. Check them off, or tap + to add one.";
+"This week's tasks. Check them off, or tap + to add one." = "This week's tasks. Check them off, or tap + to add one.";
+"This month's tasks. Check them off, or tap + to add one." = "This month's tasks. Check them off, or tap + to add one.";
+
+/* Widget words (used before the app is opened, and in the gallery) */
+"Today" = "Today";
+"This Week" = "This Week";
+"This Month" = "This Month";
+"%lld of %lld done" = "%1$lld of %2$lld done";
+"%lld to do" = "%lld to do";
+"%lld more" = "%lld more";
+"No tasks yet" = "No tasks yet";
+"All done" = "All done";
+"Open Simple Todo to show your tasks here." = "Open Simple Todo to show your tasks here.";
+"Add a task" = "Add a task";
+"Mark done" = "Mark done";
+"Mark not done" = "Mark not done";
+"Check off a task" = "Check off a task";
+"Task" = "Task";
+"Done" = "Done";
+
+/* Sample tasks in the gallery */
+"Buy milk" = "Buy milk";
+"Call Mom" = "Call Mom";
+"Pay the phone bill" = "Pay the phone bill";
+"Go for a walk" = "Go for a walk";

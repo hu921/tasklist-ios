@@ -102,3 +102,9 @@
 "Description" = "說明";
 "Has description" = "有說明";
 "Opens details" = "打開詳細內容";
+
+/* Widget (v1.1) */
+"%lld to do" = "%lld 項待辦";
+"%lld more" = "還有 %lld 項";
+"No tasks yet" = "還沒有任務";
+"All done" = "全部完成";
