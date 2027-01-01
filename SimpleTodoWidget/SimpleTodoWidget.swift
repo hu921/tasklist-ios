@@ -1,5 +1,6 @@
 import WidgetKit
 import SwiftUI
+import UIKit
 import AppIntents
 
 // MARK: - The widgets
@@ -123,8 +124,8 @@ extension TaskListEntry {
                 isUrgent: item.isUrgent
             )
         }
-        let open = rows.filter { !$0.isDone }
-        return open.filter(\.isUrgent) + open.filter { !$0.isUrgent } + rows.filter(\.isDone)
+        let unfinished = rows.filter { !$0.isDone }
+        return unfinished.filter(\.isUrgent) + unfinished.filter { !$0.isUrgent } + rows.filter(\.isDone)
     }
 
     var heading: String {
@@ -370,16 +371,15 @@ private struct InlineView: View {
     let entry: TaskListEntry
 
     var body: some View {
+        Text("\(entry.heading) · \(status)")
+    }
+
+    private var status: String {
         let rows = entry.rows
         let left = rows.filter { !$0.isDone }.count
-        let status: String = if rows.isEmpty {
-            entry.words.noTasks
-        } else if left == 0 {
-            entry.words.allDone
-        } else {
-            entry.format(entry.words.toDoFormat, left)
-        }
-        Text("\(entry.heading) · \(status)")
+        if rows.isEmpty { return entry.words.noTasks }
+        if left == 0 { return entry.words.allDone }
+        return entry.format(entry.words.toDoFormat, left)
     }
 }
 
@@ -418,7 +418,7 @@ private struct RectangularView: View {
 
     var body: some View {
         let rows = entry.rows
-        let open = rows.filter { !$0.isDone }
+        let unfinished = rows.filter { !$0.isDone }
         VStack(alignment: .leading, spacing: 1) {
             HStack(spacing: 4) {
                 Text(entry.heading)
@@ -426,7 +426,7 @@ private struct RectangularView: View {
                     .lineLimit(1)
                 Spacer(minLength: 0)
                 if !rows.isEmpty {
-                    Text("\(rows.count - open.count)/\(rows.count)")
+                    Text("\(rows.count - unfinished.count)/\(rows.count)")
                         .font(widgetFont(entry, .regular, size: 12, style: .caption))
                 }
             }
@@ -434,11 +434,11 @@ private struct RectangularView: View {
                 Text(WidgetWords.openAppHint)
                     .font(widgetFont(entry, .regular, size: 13, style: .footnote))
                     .lineLimit(2)
-            } else if open.isEmpty {
+            } else if unfinished.isEmpty {
                 Text(rows.isEmpty ? entry.words.noTasks : entry.words.allDone)
                     .font(widgetFont(entry, .regular, size: 13, style: .footnote))
             } else {
-                ForEach(open.prefix(2)) { row in
+                ForEach(unfinished.prefix(2)) { row in
                     Button(intent: CheckTaskIntent(taskID: row.id, isDone: true)) {
                         HStack(spacing: 4) {
                             Image(systemName: "square")

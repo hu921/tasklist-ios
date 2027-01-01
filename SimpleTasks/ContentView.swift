@@ -364,6 +364,7 @@ struct TaskPage: View {
     }
 
     /// The widget's "+" was tapped: scroll to "Add a task" and open the keyboard.
+    @MainActor
     private func focusAddIfAsked(_ proxy: ScrollViewProxy) async {
         guard focusRequest == period else { return }
         focusRequest = nil
