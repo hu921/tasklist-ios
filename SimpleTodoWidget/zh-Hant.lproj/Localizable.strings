@@ -1,0 +1,30 @@
+/* Widget gallery */
+"Daily" = "每日";
+"Weekly" = "每週";
+"Monthly" = "每月";
+"Today's tasks. Check them off, or tap + to add one." = "今天的任務。直接打勾，或點 + 新增。";
+"This week's tasks. Check them off, or tap + to add one." = "本週的任務。直接打勾，或點 + 新增。";
+"This month's tasks. Check them off, or tap + to add one." = "本月的任務。直接打勾，或點 + 新增。";
+
+/* Widget words (used before the app is opened, and in the gallery) */
+"Today" = "今天";
+"This Week" = "本週";
+"This Month" = "本月";
+"%lld of %lld done" = "已完成 %1$lld / %2$lld";
+"%lld to do" = "%lld 項待辦";
+"%lld more" = "還有 %lld 項";
+"No tasks yet" = "還沒有任務";
+"All done" = "全部完成";
+"Open Simple Todo to show your tasks here." = "打開 Simple Todo，任務就會顯示在這裡。";
+"Add a task" = "新增任務";
+"Mark done" = "標示為完成";
+"Mark not done" = "標示為未完成";
+"Check off a task" = "完成任務";
+"Task" = "任務";
+"Done" = "完成";
+
+/* Sample tasks in the gallery */
+"Buy milk" = "買牛奶";
+"Call Mom" = "打電話給媽媽";
+"Pay the phone bill" = "繳電話費";
+"Go for a walk" = "去散步";

@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import CoreData
 import Combine
 
 /// The four tabs at the top.
@@ -39,6 +40,8 @@ struct ContentView: View {
     @State private var didRefresh = false
     /// A task a friend shared, waiting for "Add" or "Cancel".
     @State private var incoming: SharedTask?
+    /// Set when the widget's "+" opened the app: that list's "Add a task" line gets the keyboard.
+    @State private var addFocus: Period?
     #if os(macOS)
     @Environment(\.openWindow) private var openWindow
     #endif
@@ -53,7 +56,7 @@ struct ContentView: View {
                 if let period = tab.period {
                     let pageStart = period.shift(period.start(of: now), by: offset)
                     pageHeader(period: period, pageStart: pageStart)
-                    TaskPage(period: period, start: pageStart)
+                    TaskPage(period: period, start: pageStart, focusRequest: $addFocus)
                         // A new page for each tab and date, so unsent text
                         // in "Add a task" does not follow you to another page.
                         .id("\(period.rawValue)-\(pageStart.timeIntervalSince1970)")
@@ -103,7 +106,14 @@ struct ContentView: View {
         .onChange(of: tab) { offset = 0 }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { refresh() }
+            // Leaving the app: the widget shows the latest lists.
+            if phase == .background { WidgetSync.update(from: context) }
         }
+        // A change came in from iCloud (another device): refresh the widget.
+        .onReceive(
+            NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange)
+                .debounce(for: .seconds(2), scheduler: DispatchQueue.main)
+        ) { _ in WidgetSync.update(from: context) }
         .onReceive(
             NotificationCenter.default.publisher(for: .NSCalendarDayChanged)
                 .receive(on: DispatchQueue.main)
@@ -118,6 +128,9 @@ struct ContentView: View {
         }
         .task { refresh() }
         .onOpenURL { url in
+            if let list = widgetLink(url) {
+                return showList(list.period, addTask: list.addTask)
+            }
             if let shared = SharedTask(url: url) {
                 AppLog.log("shared task opened", shared.period.rawValue)
                 incoming = shared
@@ -133,6 +146,25 @@ struct ContentView: View {
         } message: { shared in
             Text("“\(shared.title)”")
         }
+    }
+
+    /// Reads a link from the widget: `simpletodo://open?list=daily` or `simpletodo://new?list=daily`.
+    private func widgetLink(_ url: URL) -> (period: Period, addTask: Bool)? {
+        guard url.scheme?.lowercased() == SharedTask.scheme,
+              let host = url.host?.lowercased(), host == "open" || host == "new"
+        else { return nil }
+        let list = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+            .queryItems?.first(where: { $0.name == "list" })?.value ?? ""
+        return (Period(rawValue: list) ?? .daily, host == "new")
+    }
+
+    /// Shows the current page of a list. With `addTask`, the keyboard opens on "Add a task".
+    private func showList(_ period: Period, addTask: Bool) {
+        AppLog.log(addTask ? "widget add tapped" : "widget opened", period.rawValue)
+        showsAbout = false
+        tab = AppTab(rawValue: period.rawValue) ?? .daily
+        offset = 0
+        if addTask { addFocus = period }
     }
 
     /// Adds a shared task to the current day, week, or month, and shows that list.
@@ -193,7 +225,10 @@ struct ContentView: View {
         // Always use the device's current time zone.
         NSTimeZone.resetSystemTimeZone()
         now = .now
+        // Checks made on the widget first, so a checked-off task is not carried over.
+        WidgetSync.applyWidgetChecks(in: context)
         CarryOver.run(in: context, now: now)
+        WidgetSync.update(from: context, now: now)
     }
 }
 
@@ -236,12 +271,16 @@ struct TaskPage: View {
 
     @Environment(\.modelContext) private var context
     @Query private var tasks: [TaskItem]
+    @Binding var focusRequest: Period?
     @State private var newTitle = ""
     @FocusState private var isAdding: Bool
 
-    init(period: Period, start: Date) {
+    private static let addRowID = "add-row"
+
+    init(period: Period, start: Date, focusRequest: Binding<Period?> = .constant(nil)) {
         self.period = period
         self.start = start
+        self._focusRequest = focusRequest
         let raw = period.rawValue
         // A little wider than the page, to include tasks saved in another time zone.
         // `sortedTasks` keeps only the ones that belong to this page.
@@ -267,6 +306,7 @@ struct TaskPage: View {
 
     var body: some View {
         let rows = sortedTasks
+        ScrollViewReader { proxy in
         List {
             ForEach(rows) { task in
                 TaskRow(task: task, showsFlag: period == .daily)
@@ -306,6 +346,7 @@ struct TaskPage: View {
                     .submitLabel(.done)
                     .onSubmit(addTask)
             }
+            .id(Self.addRowID)
 
             if !rows.isEmpty {
                 let done = rows.filter(\.isDone).count
@@ -318,6 +359,19 @@ struct TaskPage: View {
         .listStyle(.plain)
         // Dragging the list down hides the keyboard.
         .scrollDismissesKeyboard(.immediately)
+        .task(id: focusRequest) { await focusAddIfAsked(proxy) }
+        }
+    }
+
+    /// The widget's "+" was tapped: scroll to "Add a task" and open the keyboard.
+    private func focusAddIfAsked(_ proxy: ScrollViewProxy) async {
+        guard focusRequest == period else { return }
+        focusRequest = nil
+        // Wait for the page to appear before asking for the keyboard.
+        try? await Task.sleep(for: .milliseconds(400))
+        withAnimation { proxy.scrollTo(Self.addRowID, anchor: .bottom) }
+        try? await Task.sleep(for: .milliseconds(200))
+        isAdding = true
     }
 
     private func addTask() {

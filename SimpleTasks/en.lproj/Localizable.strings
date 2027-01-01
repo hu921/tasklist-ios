@@ -102,3 +102,9 @@
 "Description" = "Description";
 "Has description" = "Has description";
 "Opens details" = "Opens details";
+
+/* Widget (v1.1) */
+"%lld to do" = "%lld to do";
+"%lld more" = "%lld more";
+"No tasks yet" = "No tasks yet";
+"All done" = "All done";

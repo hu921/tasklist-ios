@@ -34,7 +34,47 @@
 		F2F45AECD401D7234A597AB8 /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 140BDAB94194CFAEB8672077 /* Roboto-Regular.ttf */; };
 		FBE81345ED5B59D7204A76FE /* TipJar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5404914D6BFE67CBF1EB1982 /* TipJar.swift */; };
 		FDF45444CCD39CBCC4BAE3E3 /* SyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 738E2BAE7FCD10C8F54D7ADA /* SyncStatus.swift */; };
+		D7B200000000A1D6E700000D /* WidgetShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7B200000000A1D6E7000002 /* WidgetShared.swift */; };
+		D7B200000000A1D6E700000E /* WidgetSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7B200000000A1D6E7000003 /* WidgetSync.swift */; };
+		D7B200000000A1D6E700000F /* SimpleTodoWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D7B200000000A1D6E7000001 /* SimpleTodoWidget.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D7B200000000A1D6E7000010 /* SimpleTodoWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7B200000000A1D6E7000004 /* SimpleTodoWidget.swift */; };
+		D7B200000000A1D6E7000011 /* CheckTaskIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7B200000000A1D6E7000005 /* CheckTaskIntent.swift */; };
+		D7B200000000A1D6E7000012 /* WidgetShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7B200000000A1D6E7000002 /* WidgetShared.swift */; };
+		D7B200000000A1D6E7000013 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D7B200000000A1D6E700000B /* Localizable.strings */; };
+		D7B200000000A1D6E7000014 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D7B200000000A1D6E7000008 /* PrivacyInfo.xcprivacy */; };
+		D7B200000000A1D6E700001F /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 140BDAB94194CFAEB8672077 /* Roboto-Regular.ttf */; };
+		D7B200000000A1D6E7000020 /* Roboto-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 12ED9E4DF53B1102D4501927 /* Roboto-Medium.ttf */; };
+		D7B200000000A1D6E7000021 /* Roboto-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 912E5D95F305423BC87E9393 /* Roboto-Bold.ttf */; };
+		D7B200000000A1D6E7000022 /* Lato-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 06B90BAE53C1A0DE8AB9D17A /* Lato-Regular.ttf */; };
+		D7B200000000A1D6E7000023 /* Lato-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3ACE842AD641942AB6803D10 /* Lato-Bold.ttf */; };
+		D7B200000000A1D6E7000024 /* OpenSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5D19613A49A01F6BDD96DB4D /* OpenSans-Regular.ttf */; };
+		D7B200000000A1D6E7000025 /* OpenSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1D09E5FC761EECB827C0B7D1 /* OpenSans-SemiBold.ttf */; };
+		D7B200000000A1D6E7000026 /* OpenSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 400AD974241E608C516BE526 /* OpenSans-Bold.ttf */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D7B200000000A1D6E700001D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EF1EF7D87ED81A536BD648DA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D7B200000000A1D6E7000019;
+			remoteInfo = SimpleTodoWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D7B200000000A1D6E7000015 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D7B200000000A1D6E700000F /* SimpleTodoWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		06B90BAE53C1A0DE8AB9D17A /* Lato-Regular.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = "Lato-Regular.ttf"; sourceTree = "<group>"; };
@@ -73,10 +113,27 @@
 		E8EC078CC9C874F860F43307 /* AppFont.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppFont.swift; sourceTree = "<group>"; };
 		EB5AF5C1274FBDC0E4E68B32 /* CarryOver.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CarryOver.swift; sourceTree = "<group>"; };
 		FBAF1805B7F46089C2D6343A /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		D7B200000000A1D6E7000001 /* SimpleTodoWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SimpleTodoWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D7B200000000A1D6E7000002 /* WidgetShared.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetShared.swift; sourceTree = "<group>"; };
+		D7B200000000A1D6E7000003 /* WidgetSync.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetSync.swift; sourceTree = "<group>"; };
+		D7B200000000A1D6E7000004 /* SimpleTodoWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SimpleTodoWidget.swift; sourceTree = "<group>"; };
+		D7B200000000A1D6E7000005 /* CheckTaskIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CheckTaskIntent.swift; sourceTree = "<group>"; };
+		D7B200000000A1D6E7000006 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D7B200000000A1D6E7000007 /* SimpleTodoWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = SimpleTodoWidget.entitlements; sourceTree = "<group>"; };
+		D7B200000000A1D6E7000008 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		D7B200000000A1D6E7000009 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7B200000000A1D6E700000A /* zh-Hant */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		8DBF1A50971A1C155086646E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D7B200000000A1D6E7000017 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -90,6 +147,7 @@
 			isa = PBXGroup;
 			children = (
 				39129EF1956F3FF2949D5816 /* SimpleTasks.app */,
+				D7B200000000A1D6E7000001 /* SimpleTodoWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -100,6 +158,7 @@
 				24E918B422633F920E00FA50 /* Products */,
 				C369F073E59F5679C38BA2B1 /* Frameworks */,
 				75320ACCD9C3F2028D30E3A4 /* SimpleTasks */,
+				D7B200000000A1D6E700000C /* SimpleTodoWidget */,
 			);
 			sourceTree = "<group>";
 		};
@@ -130,6 +189,8 @@
 				9F7C540B125937C9EB6CCDE7 /* SharedTask.swift */,
 				D7A1C0DE5E7A11F0A0000002 /* TaskDetailView.swift */,
 				4F1A7ADB3A1B4380D3081860 /* InfoMac.plist */,
+				D7B200000000A1D6E7000002 /* WidgetShared.swift */,
+				D7B200000000A1D6E7000003 /* WidgetSync.swift */,
 			);
 			name = SimpleTasks;
 			path = SimpleTasks;
@@ -161,6 +222,20 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		D7B200000000A1D6E700000C /* SimpleTodoWidget */ = {
+			isa = PBXGroup;
+			children = (
+				D7B200000000A1D6E7000004 /* SimpleTodoWidget.swift */,
+				D7B200000000A1D6E7000005 /* CheckTaskIntent.swift */,
+				D7B200000000A1D6E700000B /* Localizable.strings */,
+				D7B200000000A1D6E7000006 /* Info.plist */,
+				D7B200000000A1D6E7000007 /* SimpleTodoWidget.entitlements */,
+				D7B200000000A1D6E7000008 /* PrivacyInfo.xcprivacy */,
+			);
+			name = SimpleTodoWidget;
+			path = SimpleTodoWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -171,15 +246,34 @@
 				E98064DACF5F83CD9E02EB9B /* Sources */,
 				8DBF1A50971A1C155086646E /* Frameworks */,
 				1308E984886D2C84639E015C /* Resources */,
+				D7B200000000A1D6E7000015 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				D7B200000000A1D6E700001E /* PBXTargetDependency */,
 			);
 			name = SimpleTasks;
 			productName = SimpleTasks;
 			productReference = 39129EF1956F3FF2949D5816 /* SimpleTasks.app */;
 			productType = "com.apple.product-type.application";
+		};
+		D7B200000000A1D6E7000019 /* SimpleTodoWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D7B200000000A1D6E700001A /* Build configuration list for PBXNativeTarget "SimpleTodoWidget" */;
+			buildPhases = (
+				D7B200000000A1D6E7000016 /* Sources */,
+				D7B200000000A1D6E7000017 /* Frameworks */,
+				D7B200000000A1D6E7000018 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SimpleTodoWidget;
+			productName = SimpleTodoWidget;
+			productReference = D7B200000000A1D6E7000001 /* SimpleTodoWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -191,6 +285,10 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					46327BCFD762113E3C8271BA = {
+						CreatedOnToolsVersion = 15.0;
+						DevelopmentTeam = JRUQYNVARF;
+					};
+					D7B200000000A1D6E7000019 = {
 						CreatedOnToolsVersion = 15.0;
 						DevelopmentTeam = JRUQYNVARF;
 					};
@@ -213,6 +311,7 @@
 			projectRoot = "";
 			targets = (
 				46327BCFD762113E3C8271BA /* SimpleTasks */,
+				D7B200000000A1D6E7000019 /* SimpleTodoWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -233,6 +332,23 @@
 				628B0B0DD8CBCCC1ACBC281F /* OpenSans-SemiBold.ttf in Resources */,
 				5D9553AA757BC5E459D15791 /* OpenSans-Bold.ttf in Resources */,
 				E96A6A985179986FFFF743BD /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D7B200000000A1D6E7000018 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D7B200000000A1D6E7000013 /* Localizable.strings in Resources */,
+				D7B200000000A1D6E7000014 /* PrivacyInfo.xcprivacy in Resources */,
+				D7B200000000A1D6E700001F /* Roboto-Regular.ttf in Resources */,
+				D7B200000000A1D6E7000020 /* Roboto-Medium.ttf in Resources */,
+				D7B200000000A1D6E7000021 /* Roboto-Bold.ttf in Resources */,
+				D7B200000000A1D6E7000022 /* Lato-Regular.ttf in Resources */,
+				D7B200000000A1D6E7000023 /* Lato-Bold.ttf in Resources */,
+				D7B200000000A1D6E7000024 /* OpenSans-Regular.ttf in Resources */,
+				D7B200000000A1D6E7000025 /* OpenSans-SemiBold.ttf in Resources */,
+				D7B200000000A1D6E7000026 /* OpenSans-Bold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -259,10 +375,31 @@
 				C5377EC406E0B552C09EB16A /* AppSettings.swift in Sources */,
 				CA17ED6F75D593DAF542D4B0 /* SharedTask.swift in Sources */,
 				D7A1C0DE5E7A11F0A0000001 /* TaskDetailView.swift in Sources */,
+				D7B200000000A1D6E700000D /* WidgetShared.swift in Sources */,
+				D7B200000000A1D6E700000E /* WidgetSync.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D7B200000000A1D6E7000016 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D7B200000000A1D6E7000010 /* SimpleTodoWidget.swift in Sources */,
+				D7B200000000A1D6E7000011 /* CheckTaskIntent.swift in Sources */,
+				D7B200000000A1D6E7000012 /* WidgetShared.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D7B200000000A1D6E700001E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = ios;
+			target = D7B200000000A1D6E7000019 /* SimpleTodoWidget */;
+			targetProxy = D7B200000000A1D6E700001D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		B1EA0A205937F70193582EFC /* Localizable.strings */ = {
@@ -270,6 +407,15 @@
 			children = (
 				DE9125228CC972C9A74DCCC4 /* en */,
 				BF346DF4EB93ACBA52C9D624 /* zh-Hant */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		D7B200000000A1D6E700000B /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				D7B200000000A1D6E7000009 /* en */,
+				D7B200000000A1D6E700000A /* zh-Hant */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
@@ -286,7 +432,7 @@
 				CODE_SIGN_ENTITLEMENTS = SimpleTasks/SimpleTasks.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = SimpleTasks/SimpleTasksMac.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 22;
+				CURRENT_PROJECT_VERSION = 23;
 				DEVELOPMENT_TEAM = JRUQYNVARF;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -395,7 +541,7 @@
 				CODE_SIGN_ENTITLEMENTS = SimpleTasks/SimpleTasks.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = SimpleTasks/SimpleTasksMac.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 22;
+				CURRENT_PROJECT_VERSION = 23;
 				DEVELOPMENT_TEAM = JRUQYNVARF;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -487,6 +633,67 @@
 			};
 			name = Release;
 		};
+		D7B200000000A1D6E700001C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SimpleTodoWidget/SimpleTodoWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 23;
+				DEVELOPMENT_TEAM = JRUQYNVARF;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SimpleTodoWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Simple Todo";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hu921.simpletasks.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D7B200000000A1D6E700001B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SimpleTodoWidget/SimpleTodoWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 23;
+				DEVELOPMENT_TEAM = JRUQYNVARF;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SimpleTodoWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Simple Todo";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hu921.simpletasks.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -504,6 +711,15 @@
 			buildConfigurations = (
 				15C7FFF1B2D315764458BDC2 /* Debug */,
 				FBD4825722133CDB654E9EDE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D7B200000000A1D6E700001A /* Build configuration list for PBXNativeTarget "SimpleTodoWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D7B200000000A1D6E700001C /* Release */,
+				D7B200000000A1D6E700001B /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
